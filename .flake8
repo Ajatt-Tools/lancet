@@ -1,0 +1,7 @@
+[flake8]
+max-line-length = 120
+# Black adds spaces around complex slices.
+# https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html#slices
+extend-ignore = E203
+# Hatch regenerates the version module.
+extend-exclude = lancet/__about__.py
