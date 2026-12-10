@@ -10,7 +10,7 @@ name = "ajt-lancet"
 dynamic = ["version"]
 description = "OCR snipping tool for reading manga."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = { file = "LICENSE" }
 keywords = ["AJATT", "OCR"]
 authors = [
@@ -18,7 +18,6 @@ authors = [
 ]
 classifiers = [
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
@@ -70,6 +69,13 @@ path = "lancet/__about__.py"
 [tool.hatch.build.hooks.vcs]
 version-file = "lancet/__about__.py"
 
+[tool.hatch.envs.default]
+# Keep development and inherited environments on the same Python minor version as CI.
+python = "3.14"
+
+[tool.hatch.envs.hatch-build]
+python = "3.14"
+
 [tool.hatch.envs.types]
 extra-dependencies = [
     "mypy>=1.0.0",
@@ -103,7 +109,8 @@ exclude_lines = [
 
 [tool.black]
 line-length = 120
-target-version = ['py313']
+target-version = ['py314']
+unstable = false
 extend-exclude = "comic_text_detector"
 
 [tool.isort]

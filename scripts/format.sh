@@ -38,7 +38,7 @@ run_format_tools() {
 	echo "Running pyupgrade"
 	# Unlike Black, pyupgrade cannot read the Python target from pyproject.toml.
 	# Successful rewrites must not stop fix mode before isort and Black run.
-	pyupgrade --exit-zero-even-if-changed --py313-plus "$@"
+	pyupgrade --exit-zero-even-if-changed --py314-plus "$@"
 	echo "Running isort"
 	isort "$@"
 	echo "Running black"

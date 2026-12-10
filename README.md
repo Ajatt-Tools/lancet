@@ -76,6 +76,7 @@ Leave it empty to use automatic discovery through your system `PATH`.
 ### All operating systems
 
 Install via [pipx](https://pipx.pypa.io/stable/) from [pypi](https://pypi.org/project/ajt-lancet/).
+Python 3.14 or newer is required.
 
 ```bash
 pipx install ajt-lancet
@@ -91,8 +92,8 @@ The `lancet` executable will be available in your `$PATH`.
 > If you don't have the required python version, install it first with [hatch](https://github.com/pypa/hatch).
 >
 > ```
-> hatch python install 3.13
-> pipx install ajt-lancet --python ~/.local/share/hatch/pythons/3.13/python/bin/python
+> hatch python install 3.14
+> pipx install ajt-lancet --python ~/.local/share/hatch/pythons/3.14/python/bin/python
 > ```
 
 ### Windows-like operating systems
@@ -165,6 +166,10 @@ Install the project in development mode to easily test and commit your changes u
   ```
   hatch run lancet
   ```
+
+Format Python code with `hatch check fmt --fix`.
+Use `hatch check fmt` to check formatting without changing files,
+and `hatch check code` to run Flake8.
 
 Try these libre code editors with [python](https://wiki.archlinux.org/title/Python) support:
 
