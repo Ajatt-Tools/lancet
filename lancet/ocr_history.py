@@ -17,7 +17,7 @@ def _load_history() -> Sequence[str]:
             data = json.load(f)
         if isinstance(data, list):
             return [str(entry) for entry in data]
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError, json.JSONDecodeError:
         pass
     return []
 

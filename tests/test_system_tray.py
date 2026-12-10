@@ -216,8 +216,8 @@ class TrayTestContext(typing.NamedTuple):
     """A constructed tray with mocks used to verify dependency wiring."""
 
     tray: LancetSystemTray
-    dependencies: "TrayDependencies"
-    patches: "TrayPatches"
+    dependencies: TrayDependencies
+    patches: TrayPatches
 
 
 class TrayDependencies(typing.NamedTuple):
@@ -242,7 +242,7 @@ class TrayDependencies(typing.NamedTuple):
 class TrayConstructorPatches(typing.NamedTuple):
     """Constructor mocks installed for a tray test."""
 
-    basic: "TrayBasicPatches"
+    basic: TrayBasicPatches
     loader_new: Mock
     workflow_type: Mock
     anki_workflow_type: Mock

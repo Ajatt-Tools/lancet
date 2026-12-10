@@ -296,7 +296,7 @@ class AttachmentSetup(typing.NamedTuple):
     """An Anki client, ordered operation recorder, and image for attachment tests."""
 
     client: AnkiConnectClient
-    operations: "AttachmentOperationRecorder"
+    operations: AttachmentOperationRecorder
     image: EncodedImage
     filename_factory: Mock
 

@@ -50,7 +50,7 @@ def normalize_enum[T: enum.Enum](data: dict[str, typing.Any], *, key: str, enum_
         return
     try:
         data[key] = enum_type[value]
-    except (KeyError, TypeError):
+    except KeyError, TypeError:
         # "invalid", 42 or None → KeyError
         # [] or {} → TypeError
         logger.warning(f"Cannot handle {key}={value!r} in config. Falling back to default.")

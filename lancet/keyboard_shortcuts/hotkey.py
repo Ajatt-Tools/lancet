@@ -27,7 +27,7 @@ class SiblingAwareHotKey:
     _state: set[KeyCode | Key]
     _on_activate: Callable[[], None]
     _activation_latched: bool
-    _more_specific_siblings: Sequence["SiblingAwareHotKey"]
+    _more_specific_siblings: Sequence[SiblingAwareHotKey]
 
     def __init__(self, keys: Iterable[KeyCode | Key], on_activate: Callable[[], None]) -> None:
         """Initialize a hotkey with its key combination and activation callback."""
@@ -46,7 +46,7 @@ class SiblingAwareHotKey:
         """True if key belongs to this hotkey's combination."""
         return key in self._keys
 
-    def set_siblings(self, siblings: Sequence["SiblingAwareHotKey"]) -> None:
+    def set_siblings(self, siblings: Sequence[SiblingAwareHotKey]) -> None:
         """
         Record sibling hotkeys whose key set strictly contains this one's.
 

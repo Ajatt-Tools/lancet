@@ -115,12 +115,12 @@ class NotifySpy(NotifySend):
         # Skip NotifySend.__init__ entirely; we only need to record notify() calls.
         self.messages: list[str] = []
 
-    def notify(self, msg: str) -> "NotifySpy":
+    def notify(self, msg: str) -> NotifySpy:
         """Record a notification."""
         self.messages.append(msg)
         return self
 
-    def set_duration(self, duration_sec: int) -> "NotifySpy":
+    def set_duration(self, duration_sec: int) -> NotifySpy:
         """Ignore notification duration changes and return self."""
         return self
 
