@@ -33,7 +33,7 @@ def text_detector_load_error_message(model_path: pathlib.Path, error: Exception)
     return (
         f"{class_name(error)}: {error}. "
         f"If the problem persists, remove the cached checkpoint at {str(model_path)!r} "
-        f"and restart Lancet to download it again."
+        "and restart Lancet to download it again."
     )
 
 

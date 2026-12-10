@@ -13,14 +13,14 @@ def adjust_auto_tokenizer_error_message(ex: Exception, model_name: pathlib.Path 
     if BACKEND_TOKENIZER_ERROR in str(ex):
         return MangaOCRTokenizerLoadError(
             f"Failed to load OCR tokenizer for '{model_name}'. "
-            f"Transformers could not load the fast tokenizer backend. "
-            f"This usually means the cached model snapshot is outdated or missing tokenizer.json. "
-            f"Lancet will try the slow BertJapaneseTokenizer fallback. "
-            f"Try clearing the cached snapshot for this model under "
-            f"~/.cache/huggingface/hub/ and restart Lancet."
+            "Transformers could not load the fast tokenizer backend. "
+            "This usually means the cached model snapshot is outdated or missing tokenizer.json. "
+            "Lancet will try the slow BertJapaneseTokenizer fallback. "
+            "Try clearing the cached snapshot for this model under "
+            "~/.cache/huggingface/hub/ and restart Lancet."
         )
     return MangaOCRTokenizerLoadError(
-        f"Failed to load OCR tokenizer for '{model_name}'. " f"AutoTokenizer failed with {class_name(ex)}: {ex}."
+        f"Failed to load OCR tokenizer for '{model_name}'. AutoTokenizer failed with {class_name(ex)}: {ex}."
     )
 
 
@@ -31,7 +31,7 @@ def adjust_slow_tokenizer_error_message(ex: Exception, model_name: pathlib.Path 
         return MangaOCRTokenizerLoadError(
             f"Failed to load OCR tokenizer for '{model_name}'. "
             f"BertJapaneseTokenizer fallback failed with {class_name(ex)}: {ex}. "
-            f"This may indicate missing Japanese tokenizer files for fugashi/unidic_lite."
+            "This may indicate missing Japanese tokenizer files for fugashi/unidic_lite."
         )
     return MangaOCRTokenizerLoadError(
         f"Failed to load OCR tokenizer for '{model_name}'. "
@@ -46,15 +46,13 @@ def adjust_error_message(ex: OSError, model_name: pathlib.Path | str) -> OSError
     # fugashi/unidic_lite data files, not that the vocabulary file is corrupted.
     if "vocabulary" in error_msg:
         return OSError(
-            f"{ex}. "
-            f"This may indicate missing files for fugashi/unidic_lite "
-            f"(commonly happens in PyInstaller builds)."
+            f"{ex}. This may indicate missing files for fugashi/unidic_lite (commonly happens in PyInstaller builds)."
         )
     elif "preprocessor_config" in error_msg or "image processor" in error_msg:
         return OSError(
             f"'{model_name}' is not a compatible HuggingFace transformers model. "
-            f"It may be in TFLite, ONNX, or another unsupported format. "
-            f"Lancet supports safetensors models like 'tatsumoto/manga-ocr-base' or 'jzhang533/manga-ocr-base-2025'."
+            "It may be in TFLite, ONNX, or another unsupported format. "
+            "Lancet supports safetensors models like 'tatsumoto/manga-ocr-base' or 'jzhang533/manga-ocr-base-2025'."
         )
     elif "not a valid model identifier" in error_msg or "couldn't find" in error_msg:
         return OSError(

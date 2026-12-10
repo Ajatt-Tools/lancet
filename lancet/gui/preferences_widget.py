@@ -142,7 +142,7 @@ class FormWidgetsToolTips:
             "Disabling reduces false positives but may miss some text."
         )
         self._widgets.text_detection_resolution.setToolTip(
-            "Resolution in pixels for text detection. " "Larger values detect smaller text but are slower."
+            "Resolution in pixels for text detection. Larger values detect smaller text but are slower."
         )
         return self
 
@@ -174,7 +174,7 @@ class FormWidgetsToolTips:
     def _add_paths_tooltips(self) -> typing.Self:
         """Set tooltips on Path widgets."""
         self._widgets.path_to_goldendict_executable.set_tooltip(
-            "GoldenDict binary used for OCR lookup.\n" "Leave empty to call: goldendict."
+            "GoldenDict binary used for OCR lookup.\nLeave empty to call: goldendict."
         )
         return self
 

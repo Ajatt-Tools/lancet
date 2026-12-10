@@ -197,8 +197,10 @@ class TestLoadModelRetry:
             assert mocr._load_from_pretrained.call_count == 1
             mocr._try_load_model_with_web_download_enabled.assert_called_once_with(scenario.model_name)
             assert mock_warning.call_args.args == (
-                f"Failed to load OCR model from local cache: {scenario.error_type.__name__}: {scenario.error_message}. "
-                "Retrying with downloads enabled.",
+                (
+                    f"Failed to load OCR model from local cache: {scenario.error_type.__name__}:"
+                    f" {scenario.error_message}. Retrying with downloads enabled."
+                ),
             )
 
     def test_missing_cached_tokenizer_retries_complete_load(self) -> None:
@@ -413,8 +415,9 @@ class TestMissingTokenizerFile:
             with pytest.raises(MangaOCRTokenizerFileNotFoundError) as excinfo:
                 load_tokenizer("model/name", local_files_only=local_files_only)
 
-        assert str(excinfo.value) == (
-            "Missing tokenizer file for 'model/name'. Check that the model provides all required tokenizer files."
+        assert (
+            str(excinfo.value)
+            == "Missing tokenizer file for 'model/name'. Check that the model provides all required tokenizer files."
         )
         assert excinfo.value.__cause__ is original
         mock_auto.assert_called_once_with("model/name", local_files_only=local_files_only)

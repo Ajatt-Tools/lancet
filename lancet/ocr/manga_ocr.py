@@ -146,8 +146,7 @@ class MangaOcr(MangaOcrBase):
             self._load_from_pretrained(pretrained_model_name_or_path, local_files_only=True)
         except OSError as ex:
             logger.warning(
-                f"Failed to load OCR model from local cache: {class_name(ex)}: {ex}. "
-                f"Retrying with downloads enabled."
+                f"Failed to load OCR model from local cache: {class_name(ex)}: {ex}. Retrying with downloads enabled."
             )
             self._try_load_model_with_web_download_enabled(pretrained_model_name_or_path)
 

@@ -124,7 +124,7 @@ class ImageSliderBox(QWidget):
             "Images preserve aspect ratio and are never enlarged."
         )
         quality_tooltip = (
-            f"Compression quality from 0 to {ANKI_IMAGE_MAX_QUALITY}. " "Higher values produce larger, clearer images."
+            f"Compression quality from 0 to {ANKI_IMAGE_MAX_QUALITY}. Higher values produce larger, clearer images."
         )
         self._sliders.image_width.set_tooltip(dimension_tooltip % "width")
         self._sliders.image_height.set_tooltip(dimension_tooltip % "height")
