@@ -4,6 +4,7 @@
 Tests for the IPC protocol: parsing, encoding, and real HTTP request/response.
 """
 
+import contextlib
 import http.client
 import io
 import json
@@ -36,6 +37,26 @@ def ipc_server() -> Generator[IpcServer]:
     """Start an IpcServer on an ephemeral port and shut it down after the test."""
     with IpcServer(Config(bind_port=EPHEMERAL_PORT)) as ipc:
         yield ipc
+
+
+class TestIpcServerLifecycle:
+    """Verify context exit releases the listening socket without waiting for garbage collection."""
+
+    @pytest.mark.parametrize("raise_in_context", [False, True], ids=["normal_exit", "exceptional_exit"])
+    def test_context_exit_releases_port(self, raise_in_context: bool) -> None:
+        """Allow another socket to bind the same address while the stopped server is still alive."""
+        with contextlib.ExitStack() as stack:
+            if raise_in_context:
+                stack.enter_context(pytest.raises(RuntimeError, match="^interrupted$"))
+            with IpcServer(Config(bind_port=EPHEMERAL_PORT)) as ipc:
+                address = ipc.server_address
+                if raise_in_context:
+                    raise RuntimeError("interrupted")
+
+        # Keep ipc alive so a missing server_close() cannot be hidden by garbage collection.
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as replacement:
+            replacement.bind(address)
+            assert replacement.getsockname() == address
 
 
 class ParseScenario(typing.NamedTuple):
