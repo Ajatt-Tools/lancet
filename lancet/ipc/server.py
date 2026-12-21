@@ -179,9 +179,12 @@ class IpcServer:
         self._thread.start()
 
     def shutdown(self) -> None:
-        """Stop the server and join the background thread."""
+        """Stop the server, join the background thread, and release the listening socket."""
         self._server.shutdown()
         self._thread.join()
+        # shutdown() only stops serve_forever(). Without server_close(), context exit leaks the bound socket.
+        # https://docs.python.org/3.14/library/socketserver.html#socketserver.BaseServer.server_close
+        self._server.server_close()
 
     def __enter__(self) -> typing.Self:
         """Start the server and return self."""
